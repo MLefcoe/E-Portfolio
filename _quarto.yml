@@ -1,0 +1,47 @@
+project:
+  type: website
+  # Renders into the repo's docs/ folder. In GitHub: Settings > Pages >
+  # Deploy from a branch > main, /docs. (Replaces the old absolute C:/ path.)
+  output-dir: docs
+
+# Cache R output so heavy lidR/rayshader chunks only re-run when their page
+# changes. Commit the generated _freeze/ folder.
+execute:
+  freeze: auto
+
+website:
+  title: "Maxwell Lefcoe"
+  description: "Geospatial analyst: marine and environmental modelling, LiDAR, GIS and remote sensing. Portfolio of maps, models and code."
+  open-graph: true
+  twitter-card: true
+  navbar:
+    background: primary
+    search: false
+    right:
+      - href: index.qmd
+        text: Home
+      - href: projects.qmd
+        text: Projects
+      - href: maps.qmd
+        text: Maps
+      - href: code.qmd
+        text: Code
+      - href: files/Maxwell_Lefcoe_CV.pdf
+        text: CV
+  page-footer:
+    center: "Maxwell Lefcoe. Built with Quarto and R."
+
+format:
+  html:
+    theme: [darkly, theme.scss]
+    lightbox: true
+    toc: false
+    smooth-scroll: true
+    code-copy: true
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+editor: visual

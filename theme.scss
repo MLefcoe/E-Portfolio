@@ -1,0 +1,214 @@
+/*-- scss:defaults --*/
+
+// Palette taken from a bathymetric chart: deep water to shallow shelf.
+$deep:  #0a2238;
+$mid:   #0f3556;
+$shelf: #15476f;
+$aqua:  #57d0c4;
+$sand:  #e8cf94;
+$ink:   #e6f0f5;
+$mute:  #9db5c4;
+
+$body-bg: $deep;
+$body-color: $ink;
+$primary: $mid;
+$link-color: $aqua;
+$link-hover-color: $sand;
+$navbar-bg: $mid;
+$navbar-fg: $ink;
+$navbar-hl: $aqua;
+$footer-bg: $mid;
+$footer-fg: $mute;
+
+$font-family-sans-serif: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+$headings-font-family: "Bricolage Grotesque", "Source Sans 3", system-ui, sans-serif;
+$headings-font-weight: 700;
+$font-size-root: 18px;
+$line-height-base: 1.6;
+
+$code-block-bg: #071a2b;
+$code-block-border-left: $aqua;
+$code-color: $sand;
+
+/*-- scss:rules --*/
+
+body { background: $deep; }
+
+h1, h2, h3, h4 { letter-spacing: -0.01em; color: $ink; }
+h2 { margin-top: 3rem; }
+
+.navbar { border-bottom: 1px solid $shelf; }
+.navbar-brand, .navbar .nav-link { font-family: $headings-font-family; }
+
+a:focus-visible, .btn:focus-visible {
+  outline: 3px solid $sand;
+  outline-offset: 3px;
+}
+
+pre.sourceCode, div.sourceCode {
+  background: #071a2b;
+  border-left: 3px solid $aqua;
+  border-radius: 4px;
+}
+code { font-size: 0.82em; }
+
+.quarto-figure img, main img { border-radius: 4px; }
+figcaption, .figure-caption, .caption { color: $mute; font-size: 0.9rem; }
+
+/* ---------- Home: hero ---------- */
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+
+.hero {
+  min-height: 82vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 6rem 0 4rem;
+  background:
+    linear-gradient(90deg, rgba(10,34,56,.96) 0%, rgba(10,34,56,.72) 42%, rgba(10,34,56,.10) 100%),
+    var(--hero-img) center / cover no-repeat,
+    $deep;
+}
+.hero h1 {
+  font-size: clamp(2.9rem, 7.5vw, 5.8rem);
+  line-height: 0.98;
+  margin: 0 0 1.25rem;
+  max-width: 11ch;
+}
+.hero .lead {
+  font-size: 1.25rem;
+  max-width: 34rem;
+  color: $ink;
+  margin-bottom: 2rem;
+}
+.hero .hero-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.5rem; }
+.hero .hero-social a { color: $mute; margin-right: 1.25rem; text-decoration: none; border-bottom: 1px solid $shelf; }
+.hero .hero-social a:hover { color: $sand; border-color: $sand; }
+.hero .map-credit { position: absolute; right: 1rem; bottom: .5rem; font-size: .75rem; color: $mute; }
+.hero { position: relative; }
+
+.btn-solid, .btn-line {
+  display: inline-block;
+  padding: .65rem 1.3rem;
+  border-radius: 3px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid $aqua;
+}
+.btn-solid { background: $aqua; color: $deep; }
+.btn-solid:hover { background: $sand; border-color: $sand; color: $deep; }
+.btn-line { color: $aqua; }
+.btn-line:hover { color: $sand; border-color: $sand; }
+
+/* ---------- Home: work grid ---------- */
+
+.section { padding: 4rem 0 1rem; }
+.section > .wrap > h2:first-child { margin-top: 0; }
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.work-card {
+  display: flex;
+  flex-direction: column;
+  background: $mid;
+  border: 1px solid $shelf;
+  border-radius: 4px;
+  overflow: hidden;
+  color: $ink;
+  text-decoration: none;
+}
+.work-card:hover { border-color: $aqua; color: $ink; }
+.work-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+.work-card.feature { grid-column: span 2; }
+.work-card.feature img { height: 330px; }
+.work-card .body { padding: 1rem 1.15rem 1.25rem; }
+.work-card h3 { font-size: 1.2rem; margin: 0 0 .4rem; }
+.work-card p { margin: 0 0 .75rem; color: $mute; font-size: .95rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.chips li {
+  font-size: .78rem;
+  padding: .1rem .6rem;
+  border: 1px solid $shelf;
+  border-radius: 99px;
+  color: $ink;
+  background: rgba(87,208,196,.08);
+}
+
+/* ---------- Home: experience ---------- */
+
+.two-col { display: grid; grid-template-columns: 3fr 2fr; gap: 3rem; }
+.timeline { border-left: 2px solid $shelf; margin: 0; padding: 0 0 0 1.4rem; list-style: none; }
+.timeline li { position: relative; margin-bottom: 1.6rem; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -1.4rem; top: .55rem;
+  width: 10px; height: 10px;
+  transform: translateX(-4px);
+  border-radius: 50%;
+  background: $aqua;
+}
+.timeline h3 { font-size: 1.1rem; margin: 0; }
+.timeline .when { color: $mute; font-size: .9rem; margin: 0 0 .3rem; }
+.timeline p { margin: 0; }
+.side h3 { font-size: 1.1rem; margin-top: 0; }
+.side p { margin-bottom: 1.5rem; }
+
+/* ---------- Project / maps pages ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .35rem 1.5rem;
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: $mid;
+  border-left: 3px solid $aqua;
+  border-radius: 0 4px 4px 0;
+}
+.facts dt { font-weight: 600; color: $sand; }
+.facts dd { margin: 0; }
+
+.map-embed { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 85vh; margin: 1rem 0; }
+.map-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 1px solid $shelf; border-radius: 4px; }
+
+.map-entry { margin: 0 0 3.5rem; }
+.map-entry h2 { margin: 0 0 .5rem; }
+.map-entry .meta { margin: 0 0 1rem; }
+.map-entry img { width: 100%; height: auto; }
+
+.site-note { color: $mute; font-size: .9rem; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .work-grid { grid-template-columns: 1fr 1fr; }
+  .work-card.feature { grid-column: span 2; }
+  .two-col { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (max-width: 600px) {
+  .hero { min-height: 70vh; padding: 4rem 0 3rem; }
+  .hero { background:
+    linear-gradient(0deg, rgba(10,34,56,.97) 0%, rgba(10,34,56,.6) 60%, rgba(10,34,56,.25) 100%),
+    var(--hero-img) center / cover no-repeat, $deep; }
+  .work-grid { grid-template-columns: 1fr; }
+  .work-card.feature { grid-column: auto; }
+  .work-card.feature img, .work-card img { height: 210px; }
+  .facts { grid-template-columns: 1fr; }
+  .facts dt { margin-top: .5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}

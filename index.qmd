@@ -1,0 +1,137 @@
+---
+pagetitle: "Maxwell Lefcoe | Geospatial Analyst"
+page-layout: custom
+toc: false
+title-block-style: none
+image: images/whale_sanctuary.png
+---
+
+```{=html}
+<!-- To change the hero map, edit the image path in --hero-img below. -->
+<section class="hero" style="--hero-img: url('images/whale_sanctuary.png');">
+  <div class="wrap">
+    <h1>Maxwell Lefcoe</h1>
+    <p class="lead">Geospatial analyst modelling coastal, marine and urban ecosystems. I turn LiDAR, remote sensing and field data into maps and models that people can act on.</p>
+    <div class="hero-links">
+      <a class="btn-solid" href="projects.html">See projects</a>
+      <a class="btn-line" href="files/Maxwell_Lefcoe_CV.pdf">Download CV</a>
+    </div>
+    <div class="hero-social">
+      <a href="https://www.linkedin.com/in/max-lefcoe-2127812a5/">LinkedIn</a>
+      <a href="https://github.com/MLefcoe">GitHub</a>
+      <a href="mailto:maxlefcoe@gmail.com">Email</a>
+    </div>
+  </div>
+  <span class="map-credit">Humpback whale sanctuary suitability, Hawaiʻi</span>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <div class="work-grid">
+
+      <a class="work-card feature" href="projects.html#tree-shade">
+        <img src="images/final_shademap.png" alt="Shade hotspot map of the UBC Vancouver campus with purple areas showing dense, tall, climate-resilient trees">
+        <div class="body">
+          <h3>Modelling tree shade on the UBC Vancouver campus</h3>
+          <p>LiDAR point clouds turned into hourly shade models for every neighbourhood and individual tree species, with planting recommendations for the campus.</p>
+          <ul class="chips"><li>LiDAR</li><li>R</li><li>lidR</li><li>rayshader</li><li>ArcGIS Online</li></ul>
+        </div>
+      </a>
+
+      <a class="work-card" href="maps.html#salmon">
+        <img src="images/salmon_network_good.jpg" alt="Stream network map used for salmon conservation analysis in British Columbia">
+        <div class="body">
+          <h3>Salmon stream network analysis</h3>
+          <p>Hydrology network analysis to support salmon conservation in British Columbia.</p>
+          <ul class="chips"><li>Hydrology</li><li>Network analysis</li></ul>
+        </div>
+      </a>
+
+      <a class="work-card" href="maps.html#whale">
+        <img src="images/whale_sanctuary.png" alt="Suitability map for a humpback whale sanctuary in Hawaiʻi">
+        <div class="body">
+          <h3>Humpback whale sanctuary suitability</h3>
+          <p>Multi-criteria suitability analysis for marine conservation in Hawaiʻi.</p>
+          <ul class="chips"><li>Suitability analysis</li><li>Marine</li></ul>
+        </div>
+      </a>
+
+      <a class="work-card" href="maps.html#burn">
+        <img src="images/fire.gif" alt="Animation of NDVI change showing forest recovery after a wildfire in the Cariboo region">
+        <div class="body">
+          <h3>Wildfire recovery from satellite NDVI</h3>
+          <p>Four years of vegetation change after the Prouton Lakes fire in the BC Cariboo.</p>
+          <ul class="chips"><li>Remote sensing</li><li>NDVI</li></ul>
+        </div>
+      </a>
+
+      <a class="work-card" href="projects.html#heat-island">
+        <img src="images/clipboard-3181373758.png" alt="Urban heat island risk map for the Ville-Marie district of Montreal">
+        <div class="body">
+          <h3>Urban heat island risk in Ville-Marie</h3>
+          <p>Vulnerability mapping for a Montreal community organisation.</p>
+          <ul class="chips"><li>Spatial analysis</li><li>Client project</li></ul>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap two-col">
+    <div>
+      <h2>Experience</h2>
+      <ul class="timeline">
+        <li>
+          <h3>GIS Technician, Blue Carbon Canada / UBC</h3>
+          <p class="when">2025 to present</p>
+          <p>Classifies land cover in Google Earth Engine to find coastal infrastructure in British Columbia that blocks the inland migration of marine plants. Builds interactive web maps for partners and stakeholders.</p>
+        </li>
+        <li>
+          <h3>Physical Scientist, Fisheries and Oceans Canada</h3>
+          <p class="when">2025 to 2026</p>
+          <p>Ran QA/QC and publication of spatial datasets, and used photogrammetry to turn deep-sea ROV video into high-resolution orthomosaics for monitoring ecologically significant sites.</p>
+        </li>
+        <li>
+          <h3>Geospatial Analyst, SEEDS Sustainability Program</h3>
+          <p class="when">2024 to 2025</p>
+          <p>Analysed LiDAR urban forestry data for climate-focused planning, recommended tree species and planting layouts, and automated workflows in Python and R.</p>
+        </li>
+        <li>
+          <h3>Research Technician, Éco-corridors Laurentiens</h3>
+          <p class="when">2022</p>
+          <p>Researched wildlife corridors in the Laurentides and adapted machine-learning methods to analyse animal movement.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="side">
+      <h2>Skills</h2>
+      <ul class="chips">
+        <li>ArcGIS Pro</li><li>ArcGIS Online</li><li>QGIS</li><li>Google Earth Engine</li>
+        <li>R</li><li>Python</li><li>SQL</li><li>arcpy</li><li>Survey123</li>
+        <li>LiDAR</li><li>Remote sensing</li><li>Photogrammetry</li><li>Web mapping</li>
+      </ul>
+
+      <h3 style="margin-top:2rem;">Education</h3>
+      <p><strong>Master of Geomatics for Environmental Management</strong><br>University of British Columbia, 2025</p>
+      <p><strong>BSc, Environmental and Sustainability Science</strong><br>Concordia University, 2024</p>
+
+      <h3>Teaching</h3>
+      <p>Guest lecturer in GIS and remote sensing at Marianopolis College (2025). Tutor in GIS and remote sensing at UBC (2025).</p>
+
+      <h3>Languages</h3>
+      <p>Fluent in English and French.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap" style="padding-bottom:4rem;">
+    <h2>Get in touch</h2>
+    <p>Questions about a project, or interested in working together? Email <a href="mailto:maxlefcoe@gmail.com">maxlefcoe@gmail.com</a> or message me on <a href="https://www.linkedin.com/in/max-lefcoe-2127812a5/">LinkedIn</a>.</p>
+  </div>
+</section>
+```

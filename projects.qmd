@@ -1,0 +1,136 @@
+---
+title: "Projects"
+---
+
+```{r, echo=FALSE, include=FALSE}
+library(lidR)
+library(sf)
+library(terra)
+library(tree3d)
+library(rayshader)
+library(rayrender)
+library(raybevel)
+library(png)
+library(gifski)
+```
+
+## Modelling tree shade on the UBC Vancouver campus {#tree-shade}
+
+::: {.facts}
+Client
+:   SEEDS Sustainability Program, UBC
+
+Data
+:   2022 airborne LiDAR of the UBC Vancouver campus, building footprints and tree data from UBC Campus and Community Planning
+
+Tools
+:   R (lidR, terra, rayshader, leaflet), ArcGIS Online
+
+Report
+:   [Tree Planting Recommendations for Optimizing Shade at UBC Vancouver (PDF)](https://sustain.ubc.ca/sites/default/files/seedslibrary/Final%20Report%20Tree%20Planting%20Recommendations%20for%20Optimizing%20Shade%20at%20UBC%20Vancouver_0.pdf)
+:::
+
+<!-- TODO: add one sentence on the question the project answered and your role, e.g. "I built the LiDAR processing and shade simulation pipeline". -->
+
+### Methods
+
+![Workflow from LiDAR point cloud to shade model and species recommendations.](images/Final_methods.png){fig-alt="Flow diagram of the tree shade modelling workflow"}
+
+### Tree shade in UBC neighbourhoods
+
+How much of each neighbourhood's tree shade falls on buildings.
+
+::: {.content-visible when-format="html"}
+![Hourly tree shade from sunrise to sunset in the Chancellor Place neighbourhood, on a scale of 0 to 1 where 0 is full shade.](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMHhkc3kxb3VtdG5lcW9xYWVoaWFqbHc2MmhjdmxsdzJzZmVnc3FvZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xaE3XXdeeLoLcssRe3/giphy.gif){fig-alt="Animation of hourly tree shade across a neighbourhood"}
+:::
+
+![Percentage of tree shade falling on buildings per neighbourhood, hourly from sunrise to sunset.](images/clipboard-1625701164.png){fig-alt="Chart of the percentage of tree shade on buildings by neighbourhood and hour"}
+
+### Individual tree shade
+
+Isolating the shade of individual trees for species-level analysis: from a point cloud clipped to a species of interest to a shade model for one tree.
+
+*Scroll to zoom. Left-click to rotate.*
+
+```{r, echo = FALSE}
+eg_roi <- readLAS("D:/F drive/mlefcoe.stu/Documents/Shade_Mapping_R/Outputs/eg_roi.las") 
+plot(eg_roi)  
+rgl::rglwidget()
+```
+
+Interactive point cloud for one area of interest, filtered to trees only.
+
+```{r, echo = FALSE}
+eg_roiindiv <- readLAS("D:/F drive/mlefcoe.stu/Documents/Shade_Mapping_R/Outputs/eg_roi_indiv.las") 
+plot(eg_roiindiv)  
+rgl::rglwidget()
+```
+
+The same point cloud with the central tree isolated and normalized ground points added back in.
+
+![Shade cast by an individual tree every thirty minutes.](https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNG41ZnI2bmt1Nmk5emV3bG1ydnVjdXEyeGxpaHA3bzc2bTVtb2hoZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/46gE1BJq280xJBrGsW/giphy.gif){fig-alt="Animation of one tree's shadow moving across the ground over a day"}
+
+![Shade cast by candidate species.](images/clipboard-1312977114.png){fig-alt="Chart comparing shade cast by individual trees of different species"}
+
+Black pine, honey locust and deodar cedar are recommended for planting in low-shade areas. Honey locust has a lower median, but it has the individual trees that cast the most shade.
+
+### Shade hotspot map
+
+```{r leaflet, include = FALSE}
+library(dplyr); library(leaflet); library(leafem); library(plainview); library(mapview); library(terra)
+
+locations <- data.frame(
+  name = c("Strong Shade","Weak Shade"),
+  lat = c(49.26861454301506, 49.25956331721559),
+  long = c(-123.24812585166077, -123.24423833029839),
+  img_url = c("https://i.imgur.com/WsEntqc.png","https://i.imgur.com/dWiyyM4.png")
+  )
+
+locations$popup <- paste0(
+  "<b>", locations$name, "</b><br>",
+  "<img src='", locations$img_url, "' width='300px'>"
+)
+
+clim_res <- rast("D:/F drive/mlefcoe.stu/Documents/Shade_Mapping_R/Results/test_result_ag.tif")
+
+ramp <- colorNumeric(palette = c("#00883720","#C2A5CF","#7B3294"),na.color = "#00000000", domain = 1:100, alpha = TRUE)
+
+m <- leaflet(locations) %>% 
+  addTiles() %>% 
+  addMarkers(~long, ~lat,
+             popup = ~popup,
+             options = popupOptions(closeButton = FALSE)) %>% 
+  addProviderTiles("Esri.WorldImagery") %>%
+  addScaleBar(position = c("bottomleft")) %>%
+  setView(-123.245891, 49.262280, zoom = 13.6) %>% 
+  addRasterImage(clim_res, colors = ramp)
+```
+
+```{r map, echo = FALSE}
+m
+```
+
+Interactive map of climate-resilient tree shade across campus, with LiDAR-generated 3D models of high- and low-shade areas. Purple areas have a high density of tall, climate-resilient species that cast more shade.
+
+## Urban heat island hotspots in Montreal {#heat-island}
+
+::: {.facts}
+Client
+:   Peter-McGill Community Table
+
+Area
+:   Ville-Marie district, Montreal
+
+Risk inputs
+:   Median income by district, population aged 65 or older, population density
+:::
+
+<!-- TODO: add your role, the tools and data sources, and a one-sentence result. Add a caption for the third map. -->
+
+The community table wanted to know which parts of Ville-Marie are most vulnerable to the urban heat island effect.
+
+![Risk level based on median income, population aged 65 or older, and population density.](images/clipboard-3181373758.png){fig-alt="Map of vulnerability risk levels across Ville-Marie"}
+
+![Environmental risk factors map, showing the likelihood of the urban heat island effect.](images/clipboard-473975278.png){fig-alt="Map of environmental risk factors for urban heat island"}
+
+![](images/clipboard-3391112033.png){fig-alt="Additional urban heat island project map"}
