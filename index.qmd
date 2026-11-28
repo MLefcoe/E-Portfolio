@@ -60,7 +60,7 @@ image: images/whale_sanctuary.png
         <img src="images/fire.gif" alt="Animation of NDVI change showing forest recovery after a wildfire in the Cariboo region">
         <div class="body">
           <h3>Wildfire recovery from satellite NDVI</h3>
-          <p>Four years of vegetation change after the Prouton Lakes fire in the BC Cariboo.</p>
+          <p>Four years of vegetation change after the Prouton Lakes fire in the BC Cariboo region.</p>
           <ul class="chips"><li>Remote sensing</li><li>NDVI</li></ul>
         </div>
       </a>
@@ -90,7 +90,7 @@ image: images/whale_sanctuary.png
         <li>
           <h3>GIS Technician, Blue Carbon Canada / UBC</h3>
           <p class="when">2025 to present</p>
-          <p>Classifies land cover in Google Earth Engine to find coastal infrastructure in British Columbia that blocks the inland migration of marine plants. Builds interactive web maps for partners and stakeholders.</p>
+          <p>Marine Spatial Planning including land cover classification, building of environmental raster layers for species distribution modelling, and the creation of interactive web maps for partners and stakeholders.</p>
         </li>
         <li>
           <h3>Physical Scientist, Fisheries and Oceans Canada</h3>

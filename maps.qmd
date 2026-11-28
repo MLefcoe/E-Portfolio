@@ -32,7 +32,7 @@ Maps, animations and 3D models from coursework, client projects and research. Cl
 ::: {.map-entry #burn}
 ## Wildfire recovery from NDVI
 
-![NDVI change over four years of forest recovery after the Prouton Lakes wildfire in the Cariboo, BC.](images/fire.gif){fig-alt="Animation of NDVI change after a wildfire"}
+![NDVI change over four years of forest recovery after the Prouton Lakes wildfire in the Cariboo region of BC.](images/fire.gif){fig-alt="Animation of NDVI change after a wildfire"}
 :::
 
 ::: {.map-entry #shade-map}
