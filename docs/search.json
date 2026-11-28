@@ -1,0 +1,100 @@
+[
+  {
+    "objectID": "maps.html",
+    "href": "maps.html",
+    "title": "Maps and visualizations",
+    "section": "",
+    "text": "Maps, animations and 3D models from coursework, client projects and research. Click any image to enlarge it."
+  },
+  {
+    "objectID": "maps.html#salmon-stream-network-analysis",
+    "href": "maps.html#salmon-stream-network-analysis",
+    "title": "Maps and visualizations",
+    "section": "Salmon stream network analysis",
+    "text": "Salmon stream network analysis\n\n\n\nResult of a hydrology network analysis for salmon conservation in British Columbia."
+  },
+  {
+    "objectID": "maps.html#humpback-whale-sanctuary-suitability",
+    "href": "maps.html#humpback-whale-sanctuary-suitability",
+    "title": "Maps and visualizations",
+    "section": "Humpback whale sanctuary suitability",
+    "text": "Humpback whale sanctuary suitability\n\n\n\nResult of a suitability analysis for humpback whale conservation in Hawaiʻi, USA."
+  },
+  {
+    "objectID": "maps.html#wildfire-recovery-from-ndvi",
+    "href": "maps.html#wildfire-recovery-from-ndvi",
+    "title": "Maps and visualizations",
+    "section": "Wildfire recovery from NDVI",
+    "text": "Wildfire recovery from NDVI\n\n\n\nNDVI change over four years of forest recovery after the Prouton Lakes wildfire in the Cariboo, BC."
+  },
+  {
+    "objectID": "maps.html#shade-hotspot-map",
+    "href": "maps.html#shade-hotspot-map",
+    "title": "Maps and visualizations",
+    "section": "Shade hotspot map",
+    "text": "Shade hotspot map\n\n\n\nShade hotspot map from the report “Modelling Tree Shade Coverage: Planting Recommendations for Optimizing Shade on UBC Vancouver Campus”, with LiDAR-generated 3D models marking high- and low-shade areas.\n\n\nSee the full write-up on the Projects page."
+  },
+  {
+    "objectID": "maps.html#tree-shading-simulation-ubc-vancouver",
+    "href": "maps.html#tree-shading-simulation-ubc-vancouver",
+    "title": "Maps and visualizations",
+    "section": "Tree shading simulation, UBC Vancouver",
+    "text": "Tree shading simulation, UBC Vancouver\nAn ArcGIS Online web app that simulates tree shade in 3D for a chosen date and time across the campus. Tree and building data courtesy of UBC Campus and Community Planning."
+  },
+  {
+    "objectID": "maps.html#interactive-3d-model-forest-sciences-centre",
+    "href": "maps.html#interactive-3d-model-forest-sciences-centre",
+    "title": "Maps and visualizations",
+    "section": "Interactive 3D model, Forest Sciences Centre",
+    "text": "Interactive 3D model, Forest Sciences Centre\nScroll to zoom. Left-click to rotate.\n\n\n\n\n\n\nInteractive 3D view of the Forest Sciences Centre on the UBC Vancouver campus, built from LiDAR in R with lidR and rayshader."
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Some of my recent work is confidential or unpublished and isn’t shown here. See the note on the home page."
+  },
+  {
+    "objectID": "projects.html#tree-shade",
+    "href": "projects.html#tree-shade",
+    "title": "Projects",
+    "section": "Modelling tree shade on the UBC Vancouver campus",
+    "text": "Modelling tree shade on the UBC Vancouver campus\n\n\nClient\n\nSEEDS Sustainability Program, UBC\n\nData\n\n2022 Vancouver LiDAR, building footprints and tree data from UBC Campus and Community Planning\n\nTools\n\nR (lidR, terra, rayshader, leaflet), ArcGIS Online\n\nReport\n\nTree Planting Recommendations for Optimizing Shade at UBC Vancouver (PDF)\n\n\n\n\n\nMethods\n\n\n\nWorkflow from LiDAR point cloud to shade model and species recommendations.\n\n\n\n\nTree shade in UBC neighbourhoods\nHow much of each neighbourhood’s tree shade falls on buildings.\n\n\n\nHourly tree shade from sunrise to sunset in the Chancellor Place neighbourhood, on a scale of 0 to 1 where 0 is full shade.\n\n\n\n\n\nPercentage of tree shade falling on buildings per neighbourhood, hourly from sunrise to sunset.\n\n\n\n\nIndividual tree shade\nIsolating the shade of individual trees for species-level analysis: from a point cloud clipped to a species of interest to a shade model for one tree.\nScroll to zoom. Left-click to rotate.\n\n\n\n\n\n\nInteractive point cloud for one area of interest, filtered to trees only.\n\n\n\n\n\n\nThe same point cloud with the central tree isolated and normalized ground points added back in.\n\n\n\nShade cast by an individual tree every thirty minutes.\n\n\n\n\n\nShade cast by candidate species.\n\n\nBlack pine, honey locust and deodar cedar are recommended for planting in low-shade areas. Honey locust has a lower median, but it has the individual trees that cast the most shade.\n\n\nShade hotspot map\n\n\n\n\n\n\nInteractive map of climate-resilient tree shade across campus, with LiDAR-generated 3D models of high- and low-shade areas. Purple areas have a high density of tall, climate-resilient species that cast more shade."
+  },
+  {
+    "objectID": "projects.html#heat-island",
+    "href": "projects.html#heat-island",
+    "title": "Projects",
+    "section": "Urban heat island hotspots in Montreal",
+    "text": "Urban heat island hotspots in Montreal\n\n\nClient\n\nPeter-McGill Community Table\n\nArea\n\nVille-Marie district, Montreal\n\nRisk inputs\n\nMedian income by district, population aged 65 or older, population density\n\n\n\n\nThe community table wanted to know which parts of Ville-Marie are most vulnerable to the urban heat island effect.\n\n\n\nRisk level based on median income, population aged 65 or older, and population density.\n\n\n\n\n\nEnvironmental risk factors map, showing the likelihood of the urban heat island effect."
+  },
+  {
+    "objectID": "code.html",
+    "href": "code.html",
+    "title": "Code",
+    "section": "",
+    "text": "R snippets from the tree shade project on the Projects page."
+  },
+  {
+    "objectID": "code.html#shade-simulation",
+    "href": "code.html#shade-simulation",
+    "title": "Code",
+    "section": "Shade simulation",
+    "text": "Shade simulation\nTakes a LiDAR point cloud and a table of sun positions, builds a 0.5 m surface model, ray-traces the shade for each sun position and writes one raster per time step.\n\n#library(suncalc)\n#library(rayshader)\n#library(terra)\n\n#### Setup time intervals and sun positions\n\n#start &lt;-  as.POSIXct(\"2024-07-17 01:00:00\", tz = \"America/Los_Angeles\")\n#end &lt;-  as.POSIXct(\"2024-07-18 00:00:00\", tz = \"America/Los_Angeles\")\n\n#times &lt;- data.frame(dates = seq(start, end, \"hour\"))\n\n#sun_calc &lt;- getSunlightPosition(date = times$dates, lat = 49.2827, lon = -123.1207)\n\nshade_sim &lt;- function(pc, sun_pos, name){   #take a LiDAR point cloud,\n  alt &lt;- sun_pos$altitude*(180/pi)         #a table of sun positions,\n  azim &lt;- sun_pos$azimuth*(180/pi)         #and output file name as inputs\n  \n  if(alt &gt;= 0){\n    dsm &lt;- rasterize_canopy(pc, dsmtin(), res = 0.5) %&gt;%    #create and shade a dsm\n      raster_to_matrix() %&gt;% \n      ray_shade(sunaltitude = alt, sunangle = azim) %&gt;% \n      rast()\n  \n    writeRaster(dsm, name, overwrite = TRUE)   #write out the result\n  }\n}"
+  },
+  {
+    "objectID": "code.html#isolate-the-central-tree-from-a-lidar-point-cloud",
+    "href": "code.html#isolate-the-central-tree-from-a-lidar-point-cloud",
+    "title": "Code",
+    "section": "Isolate the central tree from a LiDAR point cloud",
+    "text": "Isolate the central tree from a LiDAR point cloud\nEach of the 764 point clouds is a circular clip centred on a tree of interest. The centre coordinates are parsed from the file name, and the tree closest to that centre is kept so it can be modelled on its own.\n\n#Load in 764 segmented point clouds\n#path &lt;- list.files(\"Outputs/Species Level/las_clipped\", full.names = TRUE)\n\n#rois &lt;- list()\n#for(i in 1:length(path)){\n#  rois[[i]] &lt;- readLAS(path[i])\n#}\n\n#The point clouds are circular regions clipped from larger file. This allowed\n#for the center coordinates to be included in the filename and used in\n#isolating the central tree below\nroi_indiv &lt;- list()\nfor(i in 1:764){\n#generate metrics as a table of treeIDs and coordinates\nmetrics &lt;- crown_metrics(rois[[i]], ~list(z_max = max(Z), z_mean = mean(Z)))\n\n#use filename to create point geometries in the center of the plot\ntest_centroid &lt;- str_extract(path[i], \n                 \"[:digit:]{6}\\\\.[:digit:]{1}\\\\_[:digit:]{7}|[:digit:]{6}\\\\_[:digit:]{7}\") %&gt;%\n  str_replace(\"_\", \", \") %&gt;%\n  str_split(\"\\\\,\\\\s\",2) %&gt;%\n  unlist() %&gt;%\n  as.numeric() %&gt;%\n  st_point() %&gt;%\n  st_geometry()\n\nst_crs(test_centroid) &lt;- 26910 #Define projection\n  \n#add new row to metrics table that contains distance from tree to center\nnew_metrics &lt;- mutate(metrics, dist = st_distance(metrics, test_centroid))\n  \n#central tree is the tree with the shortest distance to the centroid\ncenter_tree &lt;- filter(new_metrics, dist == min(dist))\n  \n#assign it back out to a list\nroi_indiv[[i]] &lt;- filter_poi(rois[[i]], treeID == center_tree$treeID)\n}"
+  },
+  {
+    "objectID": "code.html#references",
+    "href": "code.html#references",
+    "title": "Code",
+    "section": "References",
+    "text": "References\nMorgan-Wall T (2025). rayshader: Create Maps and Visualize Data in 2D and 3D. R package version 0.38.10, https://github.com/tylermorganwall/rayshader, https://www.rayshader.com.\nRoussel J, Auty D, Coops NC, Tompalski P, Goodbody TR, Meador AS, Bourdon J, de Boissieu F, Achim A (2020). “lidR: An R package for analysis of Airborne Laser Scanning (ALS) data.” Remote Sensing of Environment, 251, 112061. ISSN 0034-4257, doi:10.1016/j.rse.2020.112061, https://www.sciencedirect.com/science/article/pii/S0034425720304314.\nRoussel J, Auty D (2024). Airborne LiDAR Data Manipulation and Visualization for Forestry Applications. R package version 4.1.2, https://cran.r-project.org/package=lidR."
+  }
+]

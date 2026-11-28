@@ -11,18 +11,17 @@ image: images/whale_sanctuary.png
 <section class="hero" style="--hero-img: url('images/whale_sanctuary.png');">
   <div class="wrap">
     <h1>Maxwell Lefcoe</h1>
-    <p class="lead">Geospatial analyst modelling coastal, marine and urban ecosystems. I turn LiDAR, remote sensing and field data into maps and models that people can act on.</p>
+    <p class="lead">Geospatial analyst modelling terrestrial, marine and urban ecosystems. I turn remote sensing and GIS data into maps and models that guide spatial planning and decision making.</p>
     <div class="hero-links">
       <a class="btn-solid" href="projects.html">See projects</a>
-      <a class="btn-line" href="files/Maxwell_Lefcoe_CV.pdf">Download CV</a>
+      <a class="btn-line" href="files/Mlefcoe_Resume.pdf">Download CV</a>
     </div>
     <div class="hero-social">
       <a href="https://www.linkedin.com/in/max-lefcoe-2127812a5/">LinkedIn</a>
-      <a href="https://github.com/MLefcoe">GitHub</a>
       <a href="mailto:maxlefcoe@gmail.com">Email</a>
     </div>
   </div>
-  <span class="map-credit">Humpback whale sanctuary suitability, Hawaiʻi</span>
+
 </section>
 
 <section class="section" id="work">
@@ -76,6 +75,10 @@ image: images/whale_sanctuary.png
       </a>
 
     </div>
+    <aside class="work-note">
+      <h3>A note on recent work</h3>
+      <p> Most of my work over the past two years, including projects with the Government of Canada and unpublished research, isn't public, so it isn't shown here. The projects on this site are the work I can share openly. My CV describes my recent roles in more detail
+    </aside>
   </div>
 </section>
 

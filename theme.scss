@@ -145,6 +145,17 @@ figcaption, .figure-caption, .caption { color: $mute; font-size: 0.9rem; }
   background: rgba(87,208,196,.08);
 }
 
+.work-note {
+  margin-top: 2rem;
+  padding: 1.1rem 1.4rem;
+  background: $mid;
+  border-left: 3px solid $sand;
+  border-radius: 0 4px 4px 0;
+  max-width: 46rem;
+}
+.work-note h3 { font-size: 1.05rem; margin: 0 0 .4rem; color: $sand; }
+.work-note p { margin: 0; color: $ink; }
+
 /* ---------- Home: experience ---------- */
 
 .two-col { display: grid; grid-template-columns: 3fr 2fr; gap: 3rem; }

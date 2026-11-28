@@ -1,6 +1,7 @@
 ---
 title: "Projects"
 ---
+*Some of my recent work is confidential or unpublished and isn't shown here. See the note on the [home page](index.html#work).*
 
 ```{r, echo=FALSE, include=FALSE}
 library(lidR)
@@ -21,7 +22,7 @@ Client
 :   SEEDS Sustainability Program, UBC
 
 Data
-:   2022 airborne LiDAR of the UBC Vancouver campus, building footprints and tree data from UBC Campus and Community Planning
+:   2022 Vancouver LiDAR, building footprints and tree data from UBC Campus and Community Planning
 
 Tools
 :   R (lidR, terra, rayshader, leaflet), ArcGIS Online

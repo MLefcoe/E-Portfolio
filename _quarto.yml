@@ -26,7 +26,7 @@ website:
         text: Maps
       - href: code.qmd
         text: Code
-      - href: files/Maxwell_Lefcoe_CV.pdf
+      - href: files/Mlefcoe_Resume.pdf
         text: CV
   page-footer:
     center: "Maxwell Lefcoe. Built with Quarto and R."

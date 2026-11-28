@@ -59,10 +59,10 @@ An ArcGIS Online web app that simulates tree shade in 3D for a chosen date and t
 *Scroll to zoom. Left-click to rotate.*
 
 ```{r, echo=FALSE, include=FALSE, message=FALSE}
-lasFile <- readLAScatalog("F:/mlefcoe.stu/Documents/FCOR599/Shade Mapping/LiDAR Vancouver 2022 - UBC Campus/All_LAS", filter = "-keep first")
+lasFile <- readLAScatalog("D:/F drive/mlefcoe.stu/Documents/Shade_Mapping_R/Inputs/All_LAS", filter = "-keep first")
 las <- clip_rectangle(lasFile, 481808.5,5456316.8, 482134.3, 5456601.2)
 
-buildings <- st_read("F:/mlefcoe.stu/Documents/FCOR599/Shade Mapping/building_polygons.shp", promote_to_multi = FALSE)
+buildings <- st_read("D:/F drive/mlefcoe.stu/Documents/FCOR599/Shade Mapping/building_polygons.shp", promote_to_multi = FALSE)
 pt4 <- st_point(c(481808.5,5456316.8), dim = "XY")
 pt3 <- st_point(c(481808.5, 5456601.2), dim = "XY")
 pt2 <- st_point(c(482134.3, 5456316.8), dim = "XY")
@@ -98,7 +98,7 @@ for(i in 1:580){
 ```
 
 ```{r, echo=FALSE, message=FALSE}
-overlay_img <- png::readPNG("F:/mlefcoe.stu/Documents/Shade_Mapping_R/Outputs/basemap_real.png")
+overlay_img <- png::readPNG("D:/F drive/mlefcoe.stu/Documents/Shade_Mapping_R/Outputs/basemap_real.png")
 
 height_shade(dsm_matrix) %>%
   add_overlay(overlay_img) %>% 
