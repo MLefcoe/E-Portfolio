@@ -1,0 +1,137 @@
+---
+title: "Projets"
+---
+*Certains de mes travaux récents sont confidentiels ou n'ont pas encore été publiés et ne figurent donc pas ici. Voir la note sur la [page d'accueil](index.html#work).*
+
+```{r, echo=FALSE, include=FALSE}
+library(lidR)
+library(sf)
+library(terra)
+library(tree3d)
+library(rayshader)
+library(rayrender)
+library(raybevel)
+library(png)
+library(gifski)
+```
+
+## Modélisation de l'ombre des arbres sur le campus de l'UBC à Vancouver {#tree-shade}
+
+::: {.facts}
+Client
+:   SEEDS Sustainability Program, UBC
+
+Données
+:   Données LiDAR de Vancouver 2022, empreintes des bâtiments et données sur les arbres provenant du service de planification du campus et de la communauté de l'UBC
+
+Outils
+:   R (lidR, terra, rayshader, leaflet), ArcGIS Online
+
+Article
+:   [Tree Planting Recommendations for Optimizing Shade at UBC Vancouver (PDF)](https://sustain.ubc.ca/sites/default/files/seedslibrary/Final%20Report%20Tree%20Planting%20Recommendations%20for%20Optimizing%20Shade%20at%20UBC%20Vancouver_0.pdf)
+:::
+
+<!-- TODO: add one sentence on the question the project answered and your role, e.g. "I built the LiDAR processing and shade simulation pipeline". -->
+
+### Méthodes
+
+![Processus allant du nuage de points LiDAR au modèle d'ombrage et aux recommandations d'espèces.](/images/Final_methods.png){fig-alt="Organigramme du processus de modélisation de l'ombrage des arbres"}
+
+### L'ombre des arbres dans les quartiers de l'UBC
+
+Quelle proportion de l'ombre projetée par les arbres de chaque quartier tombe sur les bâtiments ?
+
+::: {.content-visible when-format="html"}
+![Ombrage des arbres heure par heure, du lever au coucher du soleil, dans le quartier de Chancellor Place, sur une échelle de 0 à 1, où 0 correspond à l'ombre totale.](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMHhkc3kxb3VtdG5lcW9xYWVoaWFqbHc2MmhjdmxsdzJzZmVnc3FvZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xaE3XXdeeLoLcssRe3/giphy.gif){fig-alt="Animation illustrant l'ombre projetée par les arbres heure par heure dans un quartier"}
+:::
+
+![Pourcentage d'ombre projetée par les arbres sur les bâtiments, par quartier, toutes les heures, du lever au coucher du soleil.](/images/clipboard-1625701164.png){fig-alt="Graphique représentant le pourcentage d'ombrage des bâtiments par les arbres, par quartier et par heure"}
+
+### Ombre projetée par un arbre isolé
+
+Isolation de l'ombre projetée par chaque arbre en vue d'une analyse au niveau de l'espèce : d'un nuage de points découpé en fonction de l'espèce étudiée à un modèle d'ombre pour un seul arbre.
+
+*Faites défiler pour zoomer. Clic gauche pour faire pivoter.*
+
+```{r, echo = FALSE}
+eg_roi <- readLAS("D:/F drive/mlefcoe.stu/Documents/Shade_Mapping_R/Outputs/eg_roi.las") 
+plot(eg_roi)  
+rgl::rglwidget()
+```
+
+Nuage de points interactif pour une zone d'intérêt, filtré pour ne montrer que les arbres.
+
+```{r, echo = FALSE}
+eg_roiindiv <- readLAS("D:/F drive/mlefcoe.stu/Documents/Shade_Mapping_R/Outputs/eg_roi_indiv.las") 
+plot(eg_roiindiv)  
+rgl::rglwidget()
+```
+
+Le même nuage de points, avec l'arbre central isolé et les points du sol normalisés réintégrés.
+
+![Ombre projetée par un arbre isolé chaque demi-heure.](https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNG41ZnI2bmt1Nmk5emV3bG1ydnVjdXEyeGxpaHA3bzc2bTVtb2hoZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/46gE1BJq280xJBrGsW/giphy.gif){fig-alt="Animation montrant l'ombre d'un arbre se déplaçant sur le sol au fil d'une journée"}
+
+![Ombre projetée par les espèces candidates.](/images/clipboard-1312977114.png){fig-alt="Tableau comparatif de l'ombre projetée par des arbres isolés de différentes espèces"}
+
+Le pin noir, le févier d'Amérique et le cèdre de l'Himalaya sont recommandés pour les plantations dans les zones peu ombragées. Le févier d'Amérique a une hauteur médiane plus faible, mais ce sont ses arbres individuels qui projettent le plus d'ombre.
+
+### Carte des zones d'ombre
+
+```{r leaflet, include = FALSE}
+library(dplyr); library(leaflet); library(leafem); library(plainview); library(mapview); library(terra)
+
+locations <- data.frame(
+  name = c("Strong Shade","Weak Shade"),
+  lat = c(49.26861454301506, 49.25956331721559),
+  long = c(-123.24812585166077, -123.24423833029839),
+  img_url = c("https://i.imgur.com/WsEntqc.png","https://i.imgur.com/dWiyyM4.png")
+  )
+
+locations$popup <- paste0(
+  "<b>", locations$name, "</b><br>",
+  "<img src='", locations$img_url, "' width='300px'>"
+)
+
+clim_res <- rast("D:/F drive/mlefcoe.stu/Documents/Shade_Mapping_R/Results/test_result_ag.tif")
+
+ramp <- colorNumeric(palette = c("#00883720","#C2A5CF","#7B3294"),na.color = "#00000000", domain = 1:100, alpha = TRUE)
+
+m <- leaflet(locations) %>% 
+  addTiles() %>% 
+  addMarkers(~long, ~lat,
+             popup = ~popup,
+             options = popupOptions(closeButton = FALSE)) %>% 
+  addProviderTiles("Esri.WorldImagery") %>%
+  addScaleBar(position = c("bottomleft")) %>%
+  setView(-123.245891, 49.262280, zoom = 13.6) %>% 
+  addRasterImage(clim_res, colors = ramp)
+```
+
+```{r map, echo = FALSE}
+m
+```
+
+Carte interactive de l'ombrage fourni par les arbres résilients au changement climatique sur l'ensemble du campus, avec des modèles 3D générés par LiDAR représentant les zones très ombragées et peu ombragées. Les zones violettes présentent une forte densité d'espèces de grande taille et résilientes au changement climatique, qui fournissent d'avantage d'ombre.
+
+## Zones d'îlot de chaleur urbains à Montréal {#heat-island}
+
+::: {.facts}
+Client
+:   Peter-McGill Community Table
+
+Région
+:   Quartier Ville-Marie, Montreal
+
+Données relatives aux risques
+:   Revenu médian par arrondissement, population âgée de 65 ans ou plus, densité de population
+:::
+
+<!-- TODO: add your role, the tools and data sources, and a one-sentence result. Add a caption for the third map. -->
+
+La table ronde communautaire souhaitait savoir quels quartiers de Ville-Marie sont les plus exposés à l'effet d'îlot de chaleur urbain.
+
+![Niveau de risque calculé en fonction du revenu médian, de la population âgée de 65 ans ou plus et de la densité de population.](/images/clipboard-3181373758.png){fig-alt="Carte des niveaux de risque de vulnérabilité dans l'arrondissement de Ville-Marie"}
+
+![Carte des facteurs de risque environnementaux, indiquant la probabilité d'apparition de l'effet d'îlot de chaleur urbain.](/images/clipboard-473975278.png){fig-alt="Carte des facteurs de risque environnementaux liés au phénomène d'îlot de chaleur urbain"}
+
+![](/images/clipboard-3391112033.png){fig-alt="Carte complémentaire du projet sur l'effet d'îlot de chaleur urbain"}

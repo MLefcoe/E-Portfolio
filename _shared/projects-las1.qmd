@@ -1,0 +1,5 @@
+```{r, echo = FALSE}
+eg_roi <- readLAS("D:/F drive/mlefcoe.stu/Documents/Shade_Mapping_R/Outputs/eg_roi.las") 
+plot(eg_roi)  
+rgl::rglwidget()
+```

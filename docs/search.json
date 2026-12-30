@@ -96,5 +96,103 @@
     "title": "Code",
     "section": "References",
     "text": "References\nMorgan-Wall T (2025). rayshader: Create Maps and Visualize Data in 2D and 3D. R package version 0.38.10, https://github.com/tylermorganwall/rayshader, https://www.rayshader.com.\nRoussel J, Auty D, Coops NC, Tompalski P, Goodbody TR, Meador AS, Bourdon J, de Boissieu F, Achim A (2020). “lidR: An R package for analysis of Airborne Laser Scanning (ALS) data.” Remote Sensing of Environment, 251, 112061. ISSN 0034-4257, doi:10.1016/j.rse.2020.112061, https://www.sciencedirect.com/science/article/pii/S0034425720304314.\nRoussel J, Auty D (2024). Airborne LiDAR Data Manipulation and Visualization for Forestry Applications. R package version 4.1.2, https://cran.r-project.org/package=lidR."
+  },
+  {
+    "objectID": "fr/code.html",
+    "href": "fr/code.html",
+    "title": "Code",
+    "section": "",
+    "text": "Extraits de code R tirés du projet d’ombrage sur la page des projets."
+  },
+  {
+    "objectID": "fr/code.html#simulation-dombrage",
+    "href": "fr/code.html#simulation-dombrage",
+    "title": "Code",
+    "section": "Simulation d’ombrage",
+    "text": "Simulation d’ombrage\nÀ partir d’un nuage de points LiDAR et d’un tableau indiquant les positions du soleil, le programme construit un modèle de surface à 0,5 m de résolution, calcule l’ombre par ray tracing pour chaque position du soleil et génère une image raster par pas de temps.\n\n#library(suncalc)\n#library(rayshader)\n#library(terra)\n\n#### Setup time intervals and sun positions\n\n#start &lt;-  as.POSIXct(\"2024-07-17 01:00:00\", tz = \"America/Los_Angeles\")\n#end &lt;-  as.POSIXct(\"2024-07-18 00:00:00\", tz = \"America/Los_Angeles\")\n\n#times &lt;- data.frame(dates = seq(start, end, \"hour\"))\n\n#sun_calc &lt;- getSunlightPosition(date = times$dates, lat = 49.2827, lon = -123.1207)\n\nshade_sim &lt;- function(pc, sun_pos, name){   #take a LiDAR point cloud,\n  alt &lt;- sun_pos$altitude*(180/pi)         #a table of sun positions,\n  azim &lt;- sun_pos$azimuth*(180/pi)         #and output file name as inputs\n  \n  if(alt &gt;= 0){\n    dsm &lt;- rasterize_canopy(pc, dsmtin(), res = 0.5) %&gt;%    #create and shade a dsm\n      raster_to_matrix() %&gt;% \n      ray_shade(sunaltitude = alt, sunangle = azim) %&gt;% \n      rast()\n  \n    writeRaster(dsm, name, overwrite = TRUE)   #write out the result\n  }\n}"
+  },
+  {
+    "objectID": "fr/code.html#isoler-larbre-central-dun-nuage-de-points-lidar",
+    "href": "fr/code.html#isoler-larbre-central-dun-nuage-de-points-lidar",
+    "title": "Code",
+    "section": "Isoler l’arbre central d’un nuage de points LiDAR",
+    "text": "Isoler l’arbre central d’un nuage de points LiDAR\nChacun des 764 nuages de points correspond à un extrait circulaire centré sur un arbre d’intérêt. Les coordonnées du centre sont extraites du nom du fichier, et l’arbre le plus proche de ce centre est conservé afin de pouvoir être modélisé séparément.\n\n#Load in 764 segmented point clouds\n#path &lt;- list.files(\"Outputs/Species Level/las_clipped\", full.names = TRUE)\n\n#rois &lt;- list()\n#for(i in 1:length(path)){\n#  rois[[i]] &lt;- readLAS(path[i])\n#}\n\n#The point clouds are circular regions clipped from larger file. This allowed\n#for the center coordinates to be included in the filename and used in\n#isolating the central tree below\nroi_indiv &lt;- list()\nfor(i in 1:764){\n#generate metrics as a table of treeIDs and coordinates\nmetrics &lt;- crown_metrics(rois[[i]], ~list(z_max = max(Z), z_mean = mean(Z)))\n\n#use filename to create point geometries in the center of the plot\ntest_centroid &lt;- str_extract(path[i], \n                 \"[:digit:]{6}\\\\.[:digit:]{1}\\\\_[:digit:]{7}|[:digit:]{6}\\\\_[:digit:]{7}\") %&gt;%\n  str_replace(\"_\", \", \") %&gt;%\n  str_split(\"\\\\,\\\\s\",2) %&gt;%\n  unlist() %&gt;%\n  as.numeric() %&gt;%\n  st_point() %&gt;%\n  st_geometry()\n\nst_crs(test_centroid) &lt;- 26910 #Define projection\n  \n#add new row to metrics table that contains distance from tree to center\nnew_metrics &lt;- mutate(metrics, dist = st_distance(metrics, test_centroid))\n  \n#central tree is the tree with the shortest distance to the centroid\ncenter_tree &lt;- filter(new_metrics, dist == min(dist))\n  \n#assign it back out to a list\nroi_indiv[[i]] &lt;- filter_poi(rois[[i]], treeID == center_tree$treeID)\n}"
+  },
+  {
+    "objectID": "fr/code.html#références",
+    "href": "fr/code.html#références",
+    "title": "Code",
+    "section": "Références",
+    "text": "Références\nMorgan-Wall T (2025). rayshader: Create Maps and Visualize Data in 2D and 3D. R package version 0.38.10, https://github.com/tylermorganwall/rayshader, https://www.rayshader.com.\nRoussel J, Auty D, Coops NC, Tompalski P, Goodbody TR, Meador AS, Bourdon J, de Boissieu F, Achim A (2020). “lidR: An R package for analysis of Airborne Laser Scanning (ALS) data.” Remote Sensing of Environment, 251, 112061. ISSN 0034-4257, doi:10.1016/j.rse.2020.112061, https://www.sciencedirect.com/science/article/pii/S0034425720304314.\nRoussel J, Auty D (2024). Airborne LiDAR Data Manipulation and Visualization for Forestry Applications. R package version 4.1.2, https://cran.r-project.org/package=lidR."
+  },
+  {
+    "objectID": "fr/maps.html",
+    "href": "fr/maps.html",
+    "title": "Cartes et visualisations",
+    "section": "",
+    "text": "Cartes, animations et modèles 3D issus de travaux universitaires, de projets pour des clients et de recherches. Cliquez sur n’importe quelle image pour l’agrandir."
+  },
+  {
+    "objectID": "fr/maps.html#analyse-du-réseau-de-cours-deau-à-saumons.",
+    "href": "fr/maps.html#analyse-du-réseau-de-cours-deau-à-saumons.",
+    "title": "Cartes et visualisations",
+    "section": "Analyse du réseau de cours d’eau à saumons.",
+    "text": "Analyse du réseau de cours d’eau à saumons.\n\n\n\nRésultats d’une analyse du réseau hydrologique en vue de la conservation du saumon en Colombie-Britannique."
+  },
+  {
+    "objectID": "fr/maps.html#sanctuaires-potentiels-de-baleines-à-bosse.",
+    "href": "fr/maps.html#sanctuaires-potentiels-de-baleines-à-bosse.",
+    "title": "Cartes et visualisations",
+    "section": "Sanctuaires potentiels de baleines à bosse.",
+    "text": "Sanctuaires potentiels de baleines à bosse.\n\n\n\nRésultats d’une analyse d’aptitude à la conservation des baleines à bosse à Hawaï, aux États-Unis."
+  },
+  {
+    "objectID": "fr/maps.html#régénération-après-un-incendie-de-forêt",
+    "href": "fr/maps.html#régénération-après-un-incendie-de-forêt",
+    "title": "Cartes et visualisations",
+    "section": "Régénération après un incendie de forêt",
+    "text": "Régénération après un incendie de forêt\n\n\n\nQuatre ans de variation en niveaux de végétation après le feu de Prouton Lakes au région Cariboo de la Colombie-Britannique."
+  },
+  {
+    "objectID": "fr/maps.html#la-modelisation-de-lombre-projetée-par-les-abres-sur-le-campus-ubc",
+    "href": "fr/maps.html#la-modelisation-de-lombre-projetée-par-les-abres-sur-le-campus-ubc",
+    "title": "Cartes et visualisations",
+    "section": "La modelisation de l’ombre projetée par les abres sur le campus UBC",
+    "text": "La modelisation de l’ombre projetée par les abres sur le campus UBC\n\n\n\nCarte des zones d’ombre tirée du rapport « Modelling Tree Shade Coverage: Planting Recommendations for Optimizing Shade on UBC Vancouver Campus », avec des modèles 3D générés par LiDAR indiquant les zones très ombragées et peu ombragées.\n\n\nConsultez l’article complet sur la page des projets."
+  },
+  {
+    "objectID": "fr/maps.html#simulation-de-lombrage-des-arbres-ubc-vancouver",
+    "href": "fr/maps.html#simulation-de-lombrage-des-arbres-ubc-vancouver",
+    "title": "Cartes et visualisations",
+    "section": "Simulation de l’ombrage des arbres, UBC Vancouver",
+    "text": "Simulation de l’ombrage des arbres, UBC Vancouver\nUne application web ArcGIS Online qui simule l’ombre des arbres en 3D pour une date et une heure données sur l’ensemble du campus. Les données relatives aux arbres et aux bâtiments sont fournies par le service « Campus and Community Planning » de l’UBC."
+  },
+  {
+    "objectID": "fr/maps.html#modèle-3d-interactif-forest-sciences-centre-ubc",
+    "href": "fr/maps.html#modèle-3d-interactif-forest-sciences-centre-ubc",
+    "title": "Cartes et visualisations",
+    "section": "Modèle 3D interactif, Forest Sciences Centre, UBC",
+    "text": "Modèle 3D interactif, Forest Sciences Centre, UBC\nFaites défiler pour zoomer. Clic gauche pour faire pivoter.\n\n\n\n\n\n\nVue 3D interactive du Forest Sciences Centre situé sur le campus de l’UBC à Vancouver, réalisée à partir de données LiDAR dans R à l’aide des modules lidR et rayshader."
+  },
+  {
+    "objectID": "fr/projects.html",
+    "href": "fr/projects.html",
+    "title": "Projets",
+    "section": "",
+    "text": "Certains de mes travaux récents sont confidentiels ou n’ont pas encore été publiés et ne figurent donc pas ici. Voir la note sur la page d’accueil."
+  },
+  {
+    "objectID": "fr/projects.html#tree-shade",
+    "href": "fr/projects.html#tree-shade",
+    "title": "Projets",
+    "section": "Modélisation de l’ombre des arbres sur le campus de l’UBC à Vancouver",
+    "text": "Modélisation de l’ombre des arbres sur le campus de l’UBC à Vancouver\n\n\nClient\n\nSEEDS Sustainability Program, UBC\n\nDonnées\n\nDonnées LiDAR de Vancouver 2022, empreintes des bâtiments et données sur les arbres provenant du service de planification du campus et de la communauté de l’UBC\n\nOutils\n\nR (lidR, terra, rayshader, leaflet), ArcGIS Online\n\nArticle\n\nTree Planting Recommendations for Optimizing Shade at UBC Vancouver (PDF)\n\n\n\n\n\nMéthodes\n\n\n\nProcessus allant du nuage de points LiDAR au modèle d’ombrage et aux recommandations d’espèces.\n\n\n\n\nL’ombre des arbres dans les quartiers de l’UBC\nQuelle proportion de l’ombre projetée par les arbres de chaque quartier tombe sur les bâtiments ?\n\n\n\nOmbrage des arbres heure par heure, du lever au coucher du soleil, dans le quartier de Chancellor Place, sur une échelle de 0 à 1, où 0 correspond à l’ombre totale.\n\n\n\n\n\nPourcentage d’ombre projetée par les arbres sur les bâtiments, par quartier, toutes les heures, du lever au coucher du soleil.\n\n\n\n\nOmbre projetée par un arbre isolé\nIsolation de l’ombre projetée par chaque arbre en vue d’une analyse au niveau de l’espèce : d’un nuage de points découpé en fonction de l’espèce étudiée à un modèle d’ombre pour un seul arbre.\nFaites défiler pour zoomer. Clic gauche pour faire pivoter.\n\n\n\n\n\n\nNuage de points interactif pour une zone d’intérêt, filtré pour ne montrer que les arbres.\n\n\n\n\n\n\nLe même nuage de points, avec l’arbre central isolé et les points du sol normalisés réintégrés.\n\n\n\nOmbre projetée par un arbre isolé chaque demi-heure.\n\n\n\n\n\nOmbre projetée par les espèces candidates.\n\n\nLe pin noir, le févier d’Amérique et le cèdre de l’Himalaya sont recommandés pour les plantations dans les zones peu ombragées. Le févier d’Amérique a une hauteur médiane plus faible, mais ce sont ses arbres individuels qui projettent le plus d’ombre.\n\n\nCarte des zones d’ombre\n\n\n\n\n\n\nCarte interactive de l’ombrage fourni par les arbres résilients au changement climatique sur l’ensemble du campus, avec des modèles 3D générés par LiDAR représentant les zones très ombragées et peu ombragées. Les zones violettes présentent une forte densité d’espèces de grande taille et résilientes au changement climatique, qui fournissent d’avantage d’ombre."
+  },
+  {
+    "objectID": "fr/projects.html#heat-island",
+    "href": "fr/projects.html#heat-island",
+    "title": "Projets",
+    "section": "Zones d’îlot de chaleur urbains à Montréal",
+    "text": "Zones d’îlot de chaleur urbains à Montréal\n\n\nClient\n\nPeter-McGill Community Table\n\nRégion\n\nQuartier Ville-Marie, Montreal\n\nDonnées relatives aux risques\n\nRevenu médian par arrondissement, population âgée de 65 ans ou plus, densité de population\n\n\n\n\nLa table ronde communautaire souhaitait savoir quels quartiers de Ville-Marie sont les plus exposés à l’effet d’îlot de chaleur urbain.\n\n\n\nNiveau de risque calculé en fonction du revenu médian, de la population âgée de 65 ans ou plus et de la densité de population.\n\n\n\n\n\nCarte des facteurs de risque environnementaux, indiquant la probabilité d’apparition de l’effet d’îlot de chaleur urbain."
   }
 ]

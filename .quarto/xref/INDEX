@@ -10,5 +10,17 @@
   },
   "code.qmd": {
     "code.html": "7b1f6a2a"
+  },
+  "fr/index.qmd": {
+    "index.html": "f0079b22"
+  },
+  "fr/code.qmd": {
+    "code.html": "89f64e13"
+  },
+  "fr/maps.qmd": {
+    "maps.html": "3423955e"
+  },
+  "fr/projects.qmd": {
+    "projects.html": "51307c7a"
   }
 }

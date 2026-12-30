@@ -1,0 +1,38 @@
+```{r, echo=FALSE, include=FALSE, message=FALSE}
+lasFile <- readLAScatalog("F:/mlefcoe.stu/Documents/FCOR599/Shade Mapping/LiDAR Vancouver 2022 - UBC Campus/All_LAS", filter = "-keep first")
+las <- clip_rectangle(lasFile, 481808.5,5456316.8, 482134.3, 5456601.2)
+
+buildings <- st_read("F:/mlefcoe.stu/Documents/FCOR599/Shade Mapping/building_polygons.shp", promote_to_multi = FALSE)
+pt4 <- st_point(c(481808.5,5456316.8), dim = "XY")
+pt3 <- st_point(c(481808.5, 5456601.2), dim = "XY")
+pt2 <- st_point(c(482134.3, 5456316.8), dim = "XY")
+pt1 <- st_point(c(482134.3,5456601.2), dim = "XY")
+pts <- c(pt1,pt2,pt3,pt4)
+
+buildings <- st_crop(buildings,st_bbox(pts))
+buildings <- st_cast(buildings, to = "POLYGON")
+
+#Seperate tree from non-tree
+veg <- filter_poi(las, Classification == LASHIGHVEGETATION)
+
+#Tree segmentation for convex hull (2d)
+tindiv <- segment_trees(veg, algorithm = li2012(R = 3, speed_up = 5))
+metrics <- crown_metrics(tindiv, .stdtreemetrics, geom = "convex")
+
+#rayshader
+dsm <- rasterize_terrain(las, algorithm = tin())
+dsm_matrix <- raster_to_matrix(dsm)
+ttops <- locate_trees(veg, lmf(ws = 5))
+tree_locations <- st_coordinates(ttops)
+dsm_extent <- ext(dsm)
+extent_vals <- dsm_extent@pntr$vector
+loc_metrics <- st_intersects(ttops, metrics$geometry)
+
+widths <- c()
+for(i in 1:580){
+  index <- loc_metrics[[i]][1]
+  radius <- sqrt(metrics$convhull_area[index]/pi)
+  widths <- c(widths, radius)
+}
+
+```

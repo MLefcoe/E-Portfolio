@@ -1,0 +1,149 @@
+---
+title: "Cartes et visualisations"
+---
+
+```{r, echo=FALSE, include=FALSE}
+library(lidR)
+library(sf)
+library(terra)
+library(tree3d)
+library(rayshader)
+library(rayrender)
+library(raybevel)
+library(png)
+library(gifski)
+library(magick)
+```
+
+Cartes, animations et modèles 3D issus de travaux universitaires, de projets pour des clients et de recherches. Cliquez sur n'importe quelle image pour l'agrandir.
+
+::: {.map-entry #salmon}
+## Analyse du réseau de cours d'eau à saumons.
+
+![Résultats d'une analyse du réseau hydrologique en vue de la conservation du saumon en Colombie-Britannique.](/images/salmon_network_good.jpg){fig-alt="Analyse du réseau hydrologique en appui à la conservation du saumon en Colombie-Britannique"}
+:::
+
+::: {.map-entry #whale}
+## Sanctuaires potentiels de baleines à bosse.
+
+![Résultats d'une analyse d'aptitude à la conservation des baleines à bosse à Hawaï, aux États-Unis.](/images/whale_sanctuary.png){fig-alt="Analyse de sanctuaires potentiels pour les baleines à bosse de Hawaiʻi"}
+:::
+
+::: {.map-entry #burn}
+## Régénération après un incendie de forêt
+
+![Quatre ans de variation en niveaux de végétation après le feu de Prouton Lakes au région Cariboo de la Colombie-Britannique.](/images/fire.gif){fig-alt="Animation du variation du NDVI, montrant la régénération après un incendie de forêt"}
+:::
+
+::: {.map-entry #shade-map}
+## La modelisation de l'ombre projetée par les abres sur le campus UBC
+
+![Carte des zones d'ombre tirée du rapport « Modelling Tree Shade Coverage: Planting Recommendations for Optimizing Shade on UBC Vancouver Campus », avec des modèles 3D générés par LiDAR indiquant les zones très ombragées et peu ombragées.](/images/final_shademap.png){fig-alt="La modelisation de l'ombre projetée par les abres sur le campus UBC"}
+
+Consultez l'article complet sur la [page des projets](projects.html#tree-shade).
+:::
+
+::: {.map-entry #shade-sim}
+## Simulation de l'ombrage des arbres, UBC Vancouver
+
+Une application web ArcGIS Online qui simule l'ombre des arbres en 3D pour une date et une heure données sur l'ensemble du campus. Les données relatives aux arbres et aux bâtiments sont fournies par le service « Campus and Community Planning » de l'UBC.
+
+::: {.map-embed}
+<iframe src="https://ubc.maps.arcgis.com/apps/instant/3dviewer/index.html?appid=f9d0260b1338428db7de0f9d059df693" title="Simulation interactive en 3D de l'ombre des arbres sur le campus de l'UBC à Vancouver" loading="lazy" allowfullscreen></iframe>
+:::
+:::
+
+::: {.map-entry #plot-3d}
+## Modèle 3D interactif, Forest Sciences Centre, UBC
+
+*Faites défiler pour zoomer. Clic gauche pour faire pivoter.*
+
+```{r, echo=FALSE, include=FALSE, message=FALSE}
+lasFile <- readLAScatalog("D:/F drive/mlefcoe.stu/Documents/Shade_Mapping_R/Inputs/All_LAS", filter = "-keep first")
+las <- clip_rectangle(lasFile, 481808.5,5456316.8, 482134.3, 5456601.2)
+
+buildings <- st_read("D:/F drive/mlefcoe.stu/Documents/FCOR599/Shade Mapping/building_polygons.shp", promote_to_multi = FALSE)
+pt4 <- st_point(c(481808.5,5456316.8), dim = "XY")
+pt3 <- st_point(c(481808.5, 5456601.2), dim = "XY")
+pt2 <- st_point(c(482134.3, 5456316.8), dim = "XY")
+pt1 <- st_point(c(482134.3,5456601.2), dim = "XY")
+pts <- c(pt1,pt2,pt3,pt4)
+
+buildings <- st_crop(buildings,st_bbox(pts))
+buildings <- st_cast(buildings, to = "POLYGON")
+
+#Seperate tree from non-tree
+veg <- filter_poi(las, Classification == LASHIGHVEGETATION)
+
+#Tree segmentation for convex hull (2d)
+tindiv <- segment_trees(veg, algorithm = li2012(R = 3, speed_up = 5))
+metrics <- crown_metrics(tindiv, .stdtreemetrics, geom = "convex")
+
+#rayshader
+dsm <- rasterize_terrain(las, algorithm = tin())
+dsm_matrix <- raster_to_matrix(dsm)
+ttops <- locate_trees(veg, lmf(ws = 5))
+tree_locations <- st_coordinates(ttops)
+dsm_extent <- ext(dsm)
+extent_vals <- dsm_extent@pntr$vector
+loc_metrics <- st_intersects(ttops, metrics$geometry)
+
+widths <- c()
+for(i in 1:580){
+  index <- loc_metrics[[i]][1]
+  radius <- sqrt(metrics$convhull_area[index]/pi)
+  widths <- c(widths, radius)
+}
+
+```
+
+```{r, echo=FALSE, message=FALSE}
+overlay_img <- png::readPNG("D:/F drive/mlefcoe.stu/Documents/Shade_Mapping_R/Outputs/basemap_real.png")
+
+height_shade(dsm_matrix) %>%
+  add_overlay(overlay_img) %>% 
+  add_shadow(texture_shade(dsm_matrix),0.2) %>% 
+  add_shadow(lamb_shade(dsm_matrix),0) %>% 
+  plot_3d(dsm_matrix, background = "lightblue",
+          zoom = 0.33)
+
+render_tree(lat = tree_locations[,2], 
+            long = tree_locations[,1], 
+            absolute_height = TRUE, 
+            crown_width = widths,
+            tree_height = tree_locations[,3],
+            trunk_height_ratio = 0.2 + 0.1*runif(nrow(tree_locations)),
+            crown_color = "#00aa00",
+            type = "cone",
+            extent = dsm_extent, 
+            heightmap = dsm_matrix,
+            clear_previous = TRUE,
+            min_height = 8)
+
+render_buildings(buildings[c(9,15),],
+                 extent = dsm_extent,
+                 heightmap = dsm_matrix,
+                 material = "burlywood4",
+                 roof_material = "darkolivegreen",
+                 roof_height = 15,
+                 angle = 10)
+
+render_buildings(buildings[-9,],
+                 extent = dsm_extent,
+                 heightmap = dsm_matrix,
+                 material = "brown",
+                 roof_material = "grey27",
+                 roof_height = 10,
+                 angle = 10)
+
+
+rgl::pop3d("lights")
+rgl::light3d(phi=35,theta=90, viewpoint.rel=F, diffuse="#ffffff", specular="#000000")
+rgl::light3d(phi=-45,theta=-40, viewpoint.rel=F, diffuse="#aaaaaa", specular="#000000")
+
+rgl::rglwidget()
+
+```
+
+Vue 3D interactive du Forest Sciences Centre situé sur le campus de l'UBC à Vancouver, réalisée à partir de données LiDAR dans R à l'aide des modules lidR et rayshader.
+:::

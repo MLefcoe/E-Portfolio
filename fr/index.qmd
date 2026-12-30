@@ -1,0 +1,141 @@
+---
+pagetitle: "Maxwell Lefcoe | Geospatial Analyst"
+page-layout: custom
+toc: false
+title-block-style: none
+image: /images/whale_sanctuary.png
+---
+
+```{=html}
+<!-- To change the hero map, edit the image path in --hero-img below. -->
+<section class="hero" style="--hero-img: url('/images/final_shademap.png');">
+  <div class="wrap">
+    <h1>Maxwell Lefcoe</h1>
+    <p class="lead">Analyste geospatiale spécialisé dans la modélisation des écosystèmes terrestres, marins, et urbains. Je transforme les données géospatiales en cartes et en modèles pour orienter la planification et al prise de décision.</p>
+    <div class="hero-links">
+      <a class="btn-solid" href="projects.html">Voir projets</a>
+      <a class="btn-line" href="/files/MLefcoe_CV_fr.pdf">CV</a>
+    </div>
+    <div class="hero-social">
+      <a href="https://www.linkedin.com/in/max-lefcoe-2127812a5/">LinkedIn</a>
+      <a href="mailto:maxlefcoe@gmail.com">Email</a>
+    </div>
+  </div>
+
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <h2>Travaux</h2>
+    <div class="work-grid">
+
+      <a class="work-card feature" href="projects.html#tree-shade">
+        <img src="/images/final_shademap.png" alt="Carte des zones d'ombre sur le campus de l'Université de la Colombie-Britanique. Les zones mauves représentent une densité de grandes arbres résilient face au changements climatiques.">
+        <div class="body">
+          <h3>La modelisation de l'ombre projetée par les abres sur le campus UBC</h3>
+          <p>Nuages de points LiDAR converti en modèles d'ombrage horaires pour chaque quartier et chaque espèce d'arbre, avec recommandations de plantation pour le campus.</p>
+          <ul class="chips"><li>LiDAR</li><li>R</li><li>lidR</li><li>rayshader</li><li>ArcGIS Online</li></ul>
+        </div>
+      </a>
+
+      <a class="work-card" href="maps.html#salmon">
+        <img src="/images/salmon_network_good.jpg" alt="Carte des réseaux hydrographiques pour une analyse de la conservation du saumon en Colombie Britannique">
+        <div class="body">
+          <h3>Analyse du réseau de cours d'eau à saumons.</h3>
+          <p>Analyse du réseau hydrologique en appui à la conservation du saumon en Colombie-Britannique.</p>
+          <ul class="chips"><li>Hydrology</li><li>Network analysis</li></ul>
+        </div>
+      </a>
+
+      <a class="work-card" href="maps.html#whale">
+        <img src="/images/whale_sanctuary.png" alt="Analyse de sanctuaires potentiels pour les baleines à bosse de Hawaiʻi">
+        <div class="body">
+          <h3>Sanctuaires potentiels de baleines à bosse.</h3>
+          <p>Analyse d'aptitude multicritère pour la conservation marine à Hawaiʻi.</p>
+          <ul class="chips"><li>Suitability analysis</li><li>Marine</li></ul>
+        </div>
+      </a>
+
+      <a class="work-card" href="maps.html#burn">
+        <img src="/images/fire.gif" alt="Animation du variation du NDVI, montrant la régénération après un incendie de forêt dans la région Cariboo de BC">
+        <div class="body">
+          <h3>Régénération après un incendie de forêt</h3>
+          <p>Quatre ans de variation en niveaux de végétation après le feu de Prouton Lakes au région Cariboo de la Colombie-Britannique.</p>
+          <ul class="chips"><li>Remote sensing</li><li>NDVI</li></ul>
+        </div>
+      </a>
+
+      <a class="work-card" href="projects.html#heat-island">
+        <img src="/images/clipboard-3181373758.png" alt="Carte des risques d'îlot de chaleur urbaine pour le quartier Ville-Marie de Montreal.">
+        <div class="body">
+          <h3>Risque d'îlot de chaleur urbaine à Ville-Marie</h3>
+          <p>Cartographie des vulnérabilités pour une organisation communautaire à Montreal.</p>
+          <ul class="chips"><li>Spatial analysis</li><li>Client project</li></ul>
+        </div>
+      </a>
+
+    </div>
+    <aside class="work-note">
+      <h3>Quelques remarques sur mes travaux récents</h3>
+      <p> La majeure partie de mon travail au cours des deux dernières années, incluant des projets avec le gouvernement fédéral et des recherches non-publiées, n'est pas accessible au publique et n'est pas inclus dans mon portfolio. Mon CV décrit mes rôle récents en plus de détail.
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap two-col">
+    <div>
+      <h2>Expérience</h2>
+      <ul class="timeline">
+        <li>
+          <h3>Technicien SIG, Blue Carbon Canada / UBC</h3>
+          <p class="when">2025-auj.</p>
+          <p>
+          Planification spatiale, y compris la classification de la couverture du sol, la création de couches raster environnementales pour la modélisation de la répartition des espèces, et la mise au point de cartes web interactives destinées aux partenaires et aux parties prenantes.</p>
+        </li>
+        <li>
+          <h3>Spécialiste des Sciences Physiques, Pêches et Oceans Canada</h3>
+          <p class="when">2025-2026</p>
+          <p>J'ai assuré le contrôle qualité et l'assurance qualité ainsi que la publication de jeux de données spatiales, et j'ai utilisé la photogrammétrie pour transformer des vidéos prises par un ROV en eaux profondes en orthomosaïques haute résolution destinées à la surveillance de sites d'importance écologique.</p>
+        </li>
+        <li>
+          <h3>Analyste Geospatiale, SEEDS Sustainability Program</h3>
+          <p class="when">2024-2025</p>
+          <p>Analyse des données LiDAR relatives à la foresterie urbaine à des fins de planification axée sur le climat, recommandations concernant les espèces d'arbres et les schémas de plantation, et automatisation des flux de travail en Python et R.</p>
+        </li>
+        <li>
+          <h3>Technicien de Recherche, Éco-corridors Laurentiens</h3>
+          <p class="when">2022</p>
+          <p>J'ai mené des recherches sur les corridors fauniques dans les Laurentides et adapté des méthodes d'apprentissage automatique pour analyser les déplacements des animaux.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="side">
+      <h2>Skills</h2>
+      <ul class="chips">
+        <li>ArcGIS Pro</li><li>ArcGIS Online</li><li>QGIS</li><li>Google Earth Engine</li>
+        <li>R</li><li>Python</li><li>SQL</li><li>arcpy</li><li>Survey123</li>
+        <li>LiDAR</li><li>Remote sensing</li><li>Photogrammetry</li><li>Web mapping</li>
+      </ul>
+
+      <h3 style="margin-top:2rem;">Education</h3>
+      <p><strong>Master of Geomatics for Environmental Management</strong><br>University of British Columbia, 2025</p>
+      <p><strong>BSc, Environmental and Sustainability Science</strong><br>Concordia University, 2024</p>
+
+      <h3>Teaching</h3>
+      <p>Chargé de cours invité en SIG et télédétection au Marianopolis College (2025). Tuteur en SIG et télédétection à l'UBC (2025).</p>
+
+      <h3>Languages</h3>
+      <p>Parle et écris couramment le français et l’anglais.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap" style="padding-bottom:4rem;">
+    <h2>Me contacter</h2>
+    <p>Questions à propos d'un projet, ou intéressé a travailler ensemble? Email <a href="mailto:maxlefcoe@gmail.com">maxlefcoe@gmail.com</a> ou envoyez-moi un message <a href="https://www.linkedin.com/in/max-lefcoe-2127812a5/">LinkedIn</a>.</p>
+  </div>
+</section>
+```

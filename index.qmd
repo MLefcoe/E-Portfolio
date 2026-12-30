@@ -8,7 +8,7 @@ image: images/whale_sanctuary.png
 
 ```{=html}
 <!-- To change the hero map, edit the image path in --hero-img below. -->
-<section class="hero" style="--hero-img: url('images/whale_sanctuary.png');">
+<section class="hero" style="--hero-img: url('/images/final_shademap.png');">
   <div class="wrap">
     <h1>Maxwell Lefcoe</h1>
     <p class="lead">Geospatial analyst modelling terrestrial, marine and urban ecosystems. I turn remote sensing and GIS data into maps and models that guide spatial planning and decision making.</p>
@@ -57,7 +57,7 @@ image: images/whale_sanctuary.png
       </a>
 
       <a class="work-card" href="maps.html#burn">
-        <img src="images/fire.gif" alt="Animation of NDVI change showing forest recovery after a wildfire in the Cariboo region">
+        <img src="images/fire.gif" alt="Animation of NDVI change showing forest recovery after a wildfire in the Cariboo region of BC">
         <div class="body">
           <h3>Wildfire recovery from satellite NDVI</h3>
           <p>Four years of vegetation change after the Prouton Lakes fire in the BC Cariboo region.</p>

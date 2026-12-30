@@ -3,6 +3,9 @@ project:
   # Renders into the repo's docs/ folder. In GitHub: Settings > Pages >
   # Deploy from a branch > main, /docs. (Replaces the old absolute C:/ path.)
   output-dir: docs
+  resources:
+    - images/*
+    - files/*
 
 # Cache R output so heavy lidR/rayshader chunks only re-run when their page
 # changes. Commit the generated _freeze/ folder.
@@ -33,6 +36,7 @@ website:
 
 format:
   html:
+    include-after-body: lang-toggle.html
     theme: [darkly, theme.scss]
     lightbox: true
     toc: false
