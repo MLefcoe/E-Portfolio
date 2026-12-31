@@ -8,7 +8,7 @@ image: /images/whale_sanctuary.png
 
 ```{=html}
 <!-- To change the hero map, edit the image path in --hero-img below. -->
-<section class="hero" style="--hero-img: url('/images/final_shademap.png');">
+<section class="hero" style="--hero-img: url('/images/final_shademap.PNG');">
   <div class="wrap">
     <h1>Maxwell Lefcoe</h1>
     <p class="lead">Analyste geospatiale spécialisé dans la modélisation des écosystèmes terrestres, marins, et urbains. Je transforme les données géospatiales en cartes et en modèles pour orienter la planification et al prise de décision.</p>

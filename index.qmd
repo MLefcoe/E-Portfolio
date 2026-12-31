@@ -8,7 +8,7 @@ image: images/whale_sanctuary.png
 
 ```{=html}
 <!-- To change the hero map, edit the image path in --hero-img below. -->
-<section class="hero" style="--hero-img: url('/images/final_shademap.png');">
+<section class="hero" style="--hero-img: url('/images/final_shademap.PNG');">
   <div class="wrap">
     <h1>Maxwell Lefcoe</h1>
     <p class="lead">Geospatial analyst modelling terrestrial, marine and urban ecosystems. I turn remote sensing and GIS data into maps and models that guide spatial planning and decision making.</p>
